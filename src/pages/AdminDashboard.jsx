@@ -81,7 +81,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="admin-page page-container">
+    <div className="admin-page page-container animate-reveal">
 
       {/* Aurora glow */}
       <div className="admin-aurora" />

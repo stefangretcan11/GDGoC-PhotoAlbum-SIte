@@ -49,7 +49,7 @@ export default function Album() {
 
   if (loading) {
     return (
-      <div className="page-container">
+      <div className="page-container animate-reveal">
         <div className="loading-state">
           <Loader2 className="animate-spin" size={44} color="var(--gdg-blue)" />
           <span>Loading album…</span>
@@ -60,7 +60,7 @@ export default function Album() {
 
   if (!album) {
     return (
-      <div className="page-container">
+      <div className="page-container animate-reveal">
         <div className="container empty-state glass-panel">
           <div className="empty-icon"><ImageIcon size={32} /></div>
           <h2>Album not found</h2>
@@ -72,7 +72,7 @@ export default function Album() {
   }
 
   return (
-    <div className="album-page page-container">
+    <div className="album-page page-container animate-reveal">
       <div className="container">
         {/* Back */}
         <Link to="/" className="back-link">

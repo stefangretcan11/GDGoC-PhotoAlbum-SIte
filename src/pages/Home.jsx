@@ -29,7 +29,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home-container">
+    <div className="home-container animate-reveal">
 
       {/* Aurora glow — Gemini-style gradient behind hero text */}
       <div className="hero-aurora-wrap">
