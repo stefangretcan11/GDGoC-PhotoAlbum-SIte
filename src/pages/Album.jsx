@@ -4,6 +4,9 @@ import { doc, getDoc, collection, query, where, getDocs, updateDoc } from 'fireb
 import { db } from '../firebase';
 import PhotoLightbox from '../components/PhotoLightbox';
 import { Loader2, ArrowLeft, Calendar, Image as ImageIcon } from 'lucide-react';
+import { cld } from '../cloudinary';
+import { AdvancedImage } from '@cloudinary/react';
+import { auto } from '@cloudinary/url-gen/actions/resize';
 import './Album.css';
 
 export default function Album() {
@@ -105,7 +108,15 @@ export default function Album() {
                 className="masonry-item"
                 onClick={() => openLightbox(index)}
               >
-                <img src={photo.url} alt="Event" loading="lazy" />
+                {photo.publicId ? (
+                  <AdvancedImage 
+                    cldImg={cld.image(photo.publicId).format('auto').quality('auto').resize(auto().width(600))} 
+                    alt="Event" 
+                    loading="lazy" 
+                  />
+                ) : (
+                  <img src={photo.url} alt="Event" loading="lazy" />
+                )}
                 <div className="photo-overlay">
                   <ImageIcon className="text-white" />
                 </div>

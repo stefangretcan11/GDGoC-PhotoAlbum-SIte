@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { collection, addDoc, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore';
-import { ref, uploadBytes, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../firebase';
-import { FolderPlus, Upload, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { FolderPlus, Upload, Loader2 } from 'lucide-react';
 import './AdminDashboard.css';
 
 export default function AdminDashboard() {
   const [albums, setAlbums] = useState([]);
   const [loadingAlbums, setLoadingAlbums] = useState(true);
-  
+
   // New Album State
   const [title, setTitle] = useState('');
   const [date, setDate] = useState('');
@@ -16,9 +16,6 @@ export default function AdminDashboard() {
 
   // Upload Photos State
   const [selectedAlbum, setSelectedAlbum] = useState('');
-  const [files, setFiles] = useState([]);
-  const [uploading, setUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
 
   useEffect(() => {
     const q = query(collection(db, 'albums'), orderBy('date', 'desc'));
@@ -29,7 +26,7 @@ export default function AdminDashboard() {
       console.error("Error fetching albums", error);
       setLoadingAlbums(false);
     });
-    
+
     return () => unsubscribe();
   }, []);
 
@@ -37,9 +34,9 @@ export default function AdminDashboard() {
     e.preventDefault();
     if (!title || !date) return;
     setCreatingAlbum(true);
-    
+
     // Timeout wrapper to detect hanging if Firestore is not enabled
-    const timeout = new Promise((_, reject) => 
+    const timeout = new Promise((_, reject) =>
       setTimeout(() => reject(new Error("Request timed out. Please ensure Cloud Firestore is enabled in your Firebase Console.")), 10000)
     );
 
@@ -64,44 +61,47 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleUploadPhotos = async (e) => {
+  const openCloudinaryWidget = (e) => {
     e.preventDefault();
-    if (!selectedAlbum || files.length === 0) return;
-    setUploading(true);
-    let uploadedCount = 0;
-
-    try {
-      for (const file of files) {
-        const fileRef = ref(storage, `albums/${selectedAlbum}/${Date.now()}_${file.name}`);
-        
-        // Use standard uploadBytes for simpler photo uploads.
-        // This avoids chunking and event listeners which are often intercepted by browser extensions.
-        await uploadBytes(fileRef, file);
-        const url = await getDownloadURL(fileRef);
-        
-        await addDoc(collection(db, 'photos'), {
-          albumId: selectedAlbum,
-          url,
-          uploadedAt: serverTimestamp()
-        });
-        
-        uploadedCount++;
-      }
-      setFiles([]);
-      setUploadProgress(0);
-      alert('Photos uploaded successfully!');
-    } catch (error) {
-      console.error("Error uploading photos", error);
-      alert("Error uploading photos: " + error.message);
-    } finally {
-      setUploading(false);
+    if (!selectedAlbum) {
+      alert("Te rog să selectezi un album mai întâi!");
+      return;
     }
+
+    const widget = window.cloudinary.createUploadWidget(
+      {
+        cloudName: 'davsne8jk',
+        uploadPreset: 'gdgoc_preset',
+        folder: `gdogoc-photos/${selectedAlbum}`,
+        multiple: true,
+        clientAllowedFormats: ['image'], // Doar imagini
+      },
+      async (error, result) => {
+        if (!error && result && result.event === "success") {
+          try {
+            const downloadUrl = result.info.secure_url;
+            const publicId = result.info.public_id;
+
+            await addDoc(collection(db, 'photos'), {
+              albumId: selectedAlbum,
+              url: downloadUrl,
+              publicId: publicId,
+              uploadedAt: serverTimestamp()
+            });
+          } catch (dbError) {
+            console.error("Eroare la salvarea în Firestore:", dbError);
+          }
+        }
+      }
+    );
+
+    widget.open();
   };
 
   return (
     <div className="container admin-container">
       <h1 className="admin-title">Admin <span className="text-gradient">Dashboard</span></h1>
-      
+
       <div className="admin-grid">
         {/* Create Album Form */}
         <div className="glass-panel admin-card">
@@ -112,21 +112,21 @@ export default function AdminDashboard() {
           <form onSubmit={handleCreateAlbum} className="admin-form">
             <div className="form-group">
               <label>Album Title</label>
-              <input 
-                type="text" 
-                value={title} 
-                onChange={(e) => setTitle(e.target.value)} 
-                required 
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
                 placeholder="e.g., Hackathon 2024"
               />
             </div>
             <div className="form-group">
               <label>Event Date</label>
-              <input 
-                type="date" 
-                value={date} 
-                onChange={(e) => setDate(e.target.value)} 
-                required 
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                required
               />
             </div>
             <button type="submit" className="btn-primary" disabled={creatingAlbum}>
@@ -135,17 +135,17 @@ export default function AdminDashboard() {
           </form>
         </div>
 
-        {/* Upload Photos Form */}
+        {/* Upload Photo Form */}
         <div className="glass-panel admin-card">
           <div className="admin-card-header">
             <Upload className="text-gradient" size={24} />
-            <h2>Upload Photos</h2>
+            <h2>Upload Event Photo</h2>
           </div>
-          <form onSubmit={handleUploadPhotos} className="admin-form">
+          <div className="admin-form">
             <div className="form-group">
               <label>Select Album</label>
-              <select 
-                value={selectedAlbum} 
+              <select
+                value={selectedAlbum}
                 onChange={(e) => setSelectedAlbum(e.target.value)}
                 required
               >
@@ -155,30 +155,17 @@ export default function AdminDashboard() {
                 ))}
               </select>
             </div>
-            <div className="form-group">
-              <label>Select Photos</label>
-              <input 
-                type="file" 
-                multiple 
-                accept="image/*"
-                onChange={(e) => setFiles(Array.from(e.target.files))}
-                required 
-              />
-            </div>
-            {files.length > 0 && (
-              <p className="text-secondary mb-3">
-                <ImageIcon size={14} className="inline-icon" /> {files.length} file(s) selected
-              </p>
-            )}
-            <button type="submit" className="btn-primary" disabled={uploading || !selectedAlbum || files.length === 0}>
-              {uploading ? (
-                <>
-                  <Loader2 className="animate-spin" size={18} /> 
-                  Uploading...
-                </>
-              ) : 'Upload Photos'}
+
+            <button
+              onClick={openCloudinaryWidget}
+              className="btn-primary"
+              disabled={!selectedAlbum}
+              style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+            >
+              <Upload size={18} />
+              Open Upload Widget
             </button>
-          </form>
+          </div>
         </div>
       </div>
     </div>
