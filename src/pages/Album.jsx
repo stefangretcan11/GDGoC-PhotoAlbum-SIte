@@ -3,7 +3,10 @@ import { useParams, Link } from 'react-router-dom';
 import { doc, getDoc, collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import PhotoLightbox from '../components/PhotoLightbox';
-import { Loader2, ArrowLeft, Calendar, Image as ImageIcon, ZoomIn } from 'lucide-react';
+import { Loader2, ArrowLeft, Calendar, Image as ImageIcon } from 'lucide-react';
+import { cld } from '../cloudinary';
+import { AdvancedImage } from '@cloudinary/react';
+import { auto } from '@cloudinary/url-gen/actions/resize';
 import './Album.css';
 
 export default function Album() {
@@ -106,7 +109,15 @@ export default function Album() {
                 className="masonry-item"
                 onClick={() => openLightbox(index)}
               >
-                <img src={photo.url} alt={`Photo ${index + 1}`} loading="lazy" />
+                {photo.publicId ? (
+                  <AdvancedImage 
+                    cldImg={cld.image(photo.publicId).format('auto').quality('auto').resize(auto().width(600))} 
+                    alt="Event" 
+                    loading="lazy" 
+                  />
+                ) : (
+                  <img src={photo.url} alt="Event" loading="lazy" />
+                )}
                 <div className="photo-overlay">
                   <div className="photo-overlay-inner">
                     <ZoomIn size={20} />
