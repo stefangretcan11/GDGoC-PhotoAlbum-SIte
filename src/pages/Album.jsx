@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { doc, getDoc, collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import PhotoLightbox from '../components/PhotoLightbox';
-import { Loader2, ArrowLeft, Calendar, Image as ImageIcon } from 'lucide-react';
+import { Loader2, ArrowLeft, Calendar, Image as ImageIcon, ZoomIn } from 'lucide-react';
 import './Album.css';
 
 export default function Album() {
@@ -11,32 +11,22 @@ export default function Album() {
   const [album, setAlbum] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // Lightbox State
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     async function fetchAlbumData() {
       try {
-        // Fetch album metadata
         const albumDoc = await getDoc(doc(db, 'albums', id));
         if (albumDoc.exists()) {
           setAlbum({ id: albumDoc.id, ...albumDoc.data() });
-        } else {
-          console.error("Album not found");
         }
-
-        // Fetch photos
         const q = query(collection(db, 'photos'), where('albumId', '==', id));
         const photosSnapshot = await getDocs(q);
         const fetchedPhotos = photosSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         setPhotos(fetchedPhotos);
 
-        // Update cover photo if none exists and photos were uploaded
         if (albumDoc.exists() && !albumDoc.data().coverPhotoUrl && fetchedPhotos.length > 0) {
-          await updateDoc(doc(db, 'albums', id), {
-            coverPhotoUrl: fetchedPhotos[0].url
-          });
+          await updateDoc(doc(db, 'albums', id), { coverPhotoUrl: fetchedPhotos[0].url });
         }
       } catch (error) {
         console.error("Error fetching album data", error);
@@ -49,7 +39,6 @@ export default function Album() {
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
-  
   const navigateLightbox = (direction) => {
     if (direction === 'next' && lightboxIndex < photos.length - 1) {
       setLightboxIndex(lightboxIndex + 1);
@@ -60,67 +49,82 @@ export default function Album() {
 
   if (loading) {
     return (
-      <div className="loading-state">
-        <Loader2 className="animate-spin text-gradient" size={48} />
+      <div className="page-container">
+        <div className="loading-state">
+          <Loader2 className="animate-spin" size={44} color="var(--gdg-blue)" />
+          <span>Loading album…</span>
+        </div>
       </div>
     );
   }
 
   if (!album) {
     return (
-      <div className="container empty-state glass-panel">
-        <h2>Album not found</h2>
-        <Link to="/" className="btn-primary mt-4">Return Home</Link>
+      <div className="page-container">
+        <div className="container empty-state glass-panel">
+          <div className="empty-icon"><ImageIcon size={32} /></div>
+          <h2>Album not found</h2>
+          <p>This album may have been removed or doesn't exist.</p>
+          <Link to="/" className="btn-primary mt-4">← Back to Archives</Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="album-page">
+    <div className="album-page page-container">
       <div className="container">
+        {/* Back */}
         <Link to="/" className="back-link">
-          <ArrowLeft size={18} />
+          <ArrowLeft size={15} />
           Back to Archives
         </Link>
-        
+
+        {/* Header */}
         <div className="album-header glass-panel">
           <h1 className="album-title-large">{album.title}</h1>
           <div className="album-meta-large">
             <span className="meta-item">
-              <Calendar size={16} />
-              {new Date(album.date).toLocaleDateString()}
+              <Calendar size={14} />
+              {new Date(album.date).toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric'
+              })}
             </span>
             <span className="meta-item">
-              <ImageIcon size={16} />
-              {photos.length} photos
+              <ImageIcon size={14} />
+              {photos.length} photo{photos.length !== 1 ? 's' : ''}
             </span>
           </div>
         </div>
 
+        {/* Grid */}
         {photos.length > 0 ? (
           <div className="masonry-grid">
             {photos.map((photo, index) => (
-              <div 
-                key={photo.id} 
+              <div
+                key={photo.id}
                 className="masonry-item"
                 onClick={() => openLightbox(index)}
               >
-                <img src={photo.url} alt="Event" loading="lazy" />
+                <img src={photo.url} alt={`Photo ${index + 1}`} loading="lazy" />
                 <div className="photo-overlay">
-                  <ImageIcon className="text-white" />
+                  <div className="photo-overlay-inner">
+                    <ZoomIn size={20} />
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         ) : (
           <div className="empty-state glass-panel">
+            <div className="empty-icon"><ImageIcon size={32} /></div>
             <h2>No photos yet</h2>
-            <p className="text-secondary">Photos for this album haven't been uploaded.</p>
+            <p>Photos for this album haven't been uploaded yet.</p>
           </div>
         )}
       </div>
 
-      <PhotoLightbox 
+      <PhotoLightbox
         photos={photos}
         currentIndex={lightboxIndex}
         onClose={closeLightbox}

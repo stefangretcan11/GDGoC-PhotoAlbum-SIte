@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" fill="none">
+  <!--
+    GDG on Campus logo — transparent background
+    Left  < : Red (top-left arm) + Blue (bottom-left arm)
+    Right > : Green (top-right arm) + Yellow (bottom-right arm)
+    Each arm is a pill/capsule (rounded rect) rotated ~40°
+  -->
+
+  <!-- ── LEFT CHEVRON ── -->
+  <!-- Red top arm: pill rotated -40° pointing upper-left -->
+  <rect x="-55" y="-10" width="90" height="34" rx="17" ry="17"
+        fill="#EA4335"
+        transform="translate(72,30) rotate(-40)" />
+
+  <!-- Blue bottom arm: pill rotated +40° pointing lower-left -->
+  <rect x="-55" y="-10" width="90" height="34" rx="17" ry="17"
+        fill="#4285F4"
+        transform="translate(72,100) rotate(40)" />
+
+  <!-- ── RIGHT CHEVRON ── -->
+  <!-- Green top arm: pill rotated +40° pointing upper-right -->
+  <rect x="-35" y="-10" width="90" height="34" rx="17" ry="17"
+        fill="#34A853"
+        transform="translate(128,30) rotate(40)" />
+
+  <!-- Yellow bottom arm: pill rotated -40° pointing lower-right -->
+  <rect x="-35" y="-10" width="90" height="34" rx="17" ry="17"
+        fill="#FBBC04"
+        transform="translate(128,100) rotate(-40)" />
+</svg>

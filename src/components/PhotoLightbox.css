@@ -1,80 +1,130 @@
+/* ==========================================
+   PhotoLightbox — GDGoC Theme
+   ========================================== */
+
 .lightbox-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(10, 10, 10, 0.95);
-  backdrop-filter: blur(8px);
+  inset: 0;
+  background: rgba(5, 7, 12, 0.96);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
   z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.25s ease both;
 }
 
+/* 4-segment solid GDG color bar — consistent with rest of UI */
+.lightbox-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--gdg-blue)   0%  25%,
+    var(--gdg-red)    25% 50%,
+    var(--gdg-yellow) 50% 75%,
+    var(--gdg-green)  75% 100%
+  );
+}
+
+/* ── Close button ── */
 .lightbox-close {
   position: absolute;
   top: 20px;
   right: 20px;
-  color: white;
-  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255,255,255,0.7);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   z-index: 2010;
 }
 
 .lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.1);
+  color: white;
+  background: rgba(234, 67, 53, 0.25);
+  border-color: rgba(234, 67, 53, 0.4);
+  transform: scale(1.1) rotate(90deg);
 }
 
+/* ── Nav buttons ── */
 .lightbox-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: white;
-  background: transparent;
-  padding: 20px;
-  transition: all 0.3s ease;
-  opacity: 0.7;
-}
-
-.lightbox-nav:hover:not(:disabled) {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.1);
-}
-
-.lightbox-nav:disabled {
-  opacity: 0.2;
-  cursor: not-allowed;
-}
-
-.lightbox-nav.prev {
-  left: 20px;
-}
-
-.lightbox-nav.next {
-  right: 20px;
-}
-
-.lightbox-content {
-  max-width: 90vw;
-  max-height: 90vh;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  width: 52px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.lightbox-nav:hover:not(:disabled) {
+  color: white;
+  background: rgba(66, 133, 244, 0.25);
+  border-color: rgba(66, 133, 244, 0.4);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.lightbox-nav:disabled {
+  opacity: 0.18;
+  cursor: not-allowed;
+}
+
+.lightbox-nav.prev { left: 20px; }
+.lightbox-nav.next { right: 20px; }
+
+/* ── Image container ── */
+.lightbox-content {
+  max-width: 88vw;
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .lightbox-image {
   max-width: 100%;
-  max-height: 90vh;
+  max-height: 88vh;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Counter ── */
+.lightbox-counter {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .lightbox-nav { display: none; }
+  .lightbox-content { max-width: 96vw; }
 }
