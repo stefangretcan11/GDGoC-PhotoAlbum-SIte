@@ -15,6 +15,42 @@
   --gdg-yellow-light: rgba(251, 188, 4, 0.12);
   --gdg-green-light:  rgba(52, 168, 83, 0.12);
 
+  /* ── Light Background System ── */
+  --bg-base:        #f8f9fa;
+  --bg-surface:     #ffffff;
+  --bg-elevated:    #ffffff;
+  --bg-overlay:     rgba(255, 255, 255, 0.85);
+
+  /* ── Text ── */
+  --text-primary:   #202124;
+  --text-secondary: #5f6368;
+  --text-muted:     #80868b;
+
+  /* ── Borders ── */
+  --border-subtle:  rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --border-strong:  rgba(0, 0, 0, 0.18);
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.24);
+  --shadow-md:  0 4px 6px rgba(60, 64, 67, 0.15), 0 1px 3px rgba(60, 64, 67, 0.10);
+  --shadow-lg:  0 10px 20px rgba(60, 64, 67, 0.15), 0 3px 6px rgba(60, 64, 67, 0.10);
+  --shadow-blue: 0 4px 14px rgba(66, 133, 244, 0.3);
+
+  /* ── Radii ── */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* ── Layout ── */
+  --navbar-height: 72px;
+
+  /* ── Typography ── */
+  --font-base: 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Google Sans Display', 'Google Sans', 'Inter', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
   /* ── Dark Background System ── */
   --bg-base:        #050b1a;
   --bg-surface:     #0a1226;
@@ -36,28 +72,20 @@
   --shadow-md:  0 8px 24px rgba(0, 0, 0, 0.4);
   --shadow-lg:  0 20px 60px rgba(0, 0, 0, 0.5);
   --shadow-blue: 0 6px 20px rgba(66, 133, 244, 0.3);
-
-  /* ── Radii ── */
-  --radius-sm:  8px;
-  --radius-md:  14px;
-  --radius-lg:  20px;
-
-  /* ── Layout ── */
-  --navbar-height: 72px;
-
-  /* ── Typography ── */
-  --font-base: 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Google Sans Display', 'Google Sans', 'Inter', system-ui, sans-serif;
 }
 
 /* ── Reset ── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-base);
@@ -68,15 +96,32 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Very deep dark — Gemini-style: almost pure black */
+  /* Clean light background with subtle soft colors */
   background-image:
-    radial-gradient(ellipse 70% 40% at 0%   0%,  rgba(26,  58, 107, 0.25) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(52, 168,  83, 0.07) 0%, transparent 70%);
+    radial-gradient(ellipse 50% 40% at 0% 0%, rgba(66, 133, 244, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(234, 67, 53, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(251, 188, 4, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(52, 168, 83, 0.05) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
-a    { color: inherit; text-decoration: none; }
-img  { display: block; max-width: 100%; }
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 50% 40% at 0% 0%, rgba(66, 133, 244, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(234, 67, 53, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(251, 188, 4, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(52, 168, 83, 0.15) 0%, transparent 70%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
 
 button {
   font-family: var(--font-base);
@@ -90,11 +135,16 @@ button {
    Glassmorphism Panel
    ========================================== */
 .glass-panel {
-  background: rgba(20, 23, 32, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .glass-panel {
+  background: rgba(20, 23, 32, 0.72);
 }
 
 /* ==========================================
@@ -114,12 +164,17 @@ button {
   letter-spacing: 0.01em;
   transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .btn-primary:hover {
   background: #3375e0;
   transform: translateY(-1px);
   box-shadow: var(--shadow-blue);
 }
-.btn-primary:active { transform: translateY(0); }
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
 .btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -140,7 +195,11 @@ button {
   font-size: 0.92rem;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.btn-danger:hover { background: #d33426; transform: translateY(-1px); }
+
+.btn-danger:hover {
+  background: #d33426;
+  transform: translateY(-1px);
+}
 
 /* ==========================================
    Layout Utilities
@@ -165,13 +224,21 @@ button {
   color: var(--gdg-blue);
 }
 
-/* Kept for compatibility but now uses solid blue */
+/* Google colors gradient */
 .text-gradient {
-  color: var(--gdg-blue);
+  background: linear-gradient(135deg, var(--gdg-blue) 0%, var(--gdg-red) 33%, var(--gdg-yellow) 66%, var(--gdg-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.text-secondary { color: var(--text-secondary); }
-.text-white     { color: #fff; }
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-white {
+  color: #fff;
+}
 
 /* ==========================================
    GDG Dot Accent (decorative circle)
@@ -213,29 +280,47 @@ button {
    Animations
    ========================================== */
 @keyframes appleReveal {
-  0% { 
-    opacity: 0; 
+  0% {
+    opacity: 0;
     transform: scale(0.98) translateY(8px);
     filter: blur(4px);
   }
-  100% { 
-    opacity: 1; 
+
+  100% {
+    opacity: 1;
     transform: scale(1) translateY(0);
     filter: blur(0);
   }
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulse-dot {
-  0%, 100% { transform: scale(1);    opacity: 0.65; }
-  50%       { transform: scale(1.25); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
 }
 
-.animate-reveal { 
-  animation: appleReveal 0.05s ease-out forwards; 
+.animate-reveal {
+  animation: appleReveal 0.05s ease-out forwards;
 }
-.animate-spin { animation: spin 1s linear infinite; }
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

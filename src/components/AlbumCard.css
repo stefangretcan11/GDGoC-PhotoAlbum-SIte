@@ -15,7 +15,7 @@
   height: 100%;
   min-height: 400px;
   animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-sm);
   
   /* Horizontal scroll snapping */
   flex: 0 0 340px;
@@ -24,7 +24,11 @@
 
 .album-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .album-card:hover {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
