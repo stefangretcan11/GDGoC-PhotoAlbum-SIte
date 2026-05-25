@@ -1,8 +1,10 @@
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect } from 'react';
+import { X, ChevronLeft, ChevronRight, Download, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import './PhotoLightbox.css';
 
 export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigate }) {
+  const [isDownloading, setIsDownloading] = useState(false);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape')      onClose();
@@ -12,6 +14,29 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, onNavigate]);
+
+  const handleDownload = async (e) => {
+    e.stopPropagation();
+    setIsDownloading(true);
+    try {
+      const response = await fetch(photos[currentIndex].url);
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `photo_${Date.now()}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error("Download failed", error);
+      // Fallback
+      window.open(photos[currentIndex].url, '_blank');
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   if (currentIndex === null || !photos[currentIndex]) return null;
 
