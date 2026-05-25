@@ -95,8 +95,10 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="container admin-container">
-      <h1 className="admin-title">Admin <span className="text-gradient">Dashboard</span></h1>
+    <div className="admin-page page-container animate-reveal">
+
+      {/* Aurora glow */}
+      <div className="admin-aurora" />
 
       <div className="admin-grid">
         {/* Create Album Form */}

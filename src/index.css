@@ -152,7 +152,6 @@ button {
 }
 
 .page-container {
-  padding-top: calc(var(--navbar-height) + 24px);
   padding-bottom: 80px;
   min-height: 100vh;
 }
@@ -213,14 +212,17 @@ button {
 /* ==========================================
    Animations
    ========================================== */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+@keyframes appleReveal {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.98) translateY(8px);
+    filter: blur(4px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }
 
 @keyframes spin {
@@ -229,14 +231,11 @@ button {
 }
 
 @keyframes pulse-dot {
-  0%, 100% { transform: scale(1);   opacity: 0.7; }
-  50%       { transform: scale(1.1); opacity: 1; }
-}
-
-@keyframes pulse-dot {
   0%, 100% { transform: scale(1);    opacity: 0.65; }
   50%       { transform: scale(1.25); opacity: 1; }
 }
 
-.animate-fade-in { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.animate-spin    { animation: spin 1s linear infinite; }
+.animate-reveal { 
+  animation: appleReveal 0.05s ease-out forwards; 
+}
+.animate-spin { animation: spin 1s linear infinite; }

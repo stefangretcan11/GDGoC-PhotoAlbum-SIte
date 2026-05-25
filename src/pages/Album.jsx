@@ -17,6 +17,7 @@ export default function Album() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     async function fetchAlbumData() {
       try {
         const albumDoc = await getDoc(doc(db, 'albums', id));
@@ -52,7 +53,7 @@ export default function Album() {
 
   if (loading) {
     return (
-      <div className="page-container">
+      <div className="page-container animate-reveal">
         <div className="loading-state">
           <Loader2 className="animate-spin" size={44} color="var(--gdg-blue)" />
           <span>Loading album…</span>
@@ -63,7 +64,7 @@ export default function Album() {
 
   if (!album) {
     return (
-      <div className="page-container">
+      <div className="page-container animate-reveal">
         <div className="container empty-state glass-panel">
           <div className="empty-icon"><ImageIcon size={32} /></div>
           <h2>Album not found</h2>
@@ -75,16 +76,22 @@ export default function Album() {
   }
 
   return (
-    <div className="album-page page-container">
-      <div className="container">
-        {/* Back */}
-        <Link to="/" className="back-link">
-          <ArrowLeft size={15} />
-          Back to Archives
+    <div className="album-page page-container animate-reveal">
+      {/* Edge-to-edge Cover Header */}
+      <div className="album-cover-hero">
+        {album.coverPhotoUrl ? (
+          <img src={album.coverPhotoUrl} alt="Cover" className="album-cover-hero-img" />
+        ) : (
+          <div className="album-cover-hero-placeholder" />
+        )}
+        
+        {/* Back Button Overlay */}
+        <Link to="/" className="back-link-overlay">
+          <ArrowLeft size={18} />
         </Link>
 
-        {/* Header */}
-        <div className="album-header glass-panel">
+        {/* Title Overlay */}
+        <div className="album-cover-hero-content">
           <h1 className="album-title-large">{album.title}</h1>
           <div className="album-meta-large">
             <span className="meta-item">
@@ -99,6 +106,9 @@ export default function Album() {
             </span>
           </div>
         </div>
+      </div>
+
+      <div className="container">
 
         {/* Grid */}
         {photos.length > 0 ? (

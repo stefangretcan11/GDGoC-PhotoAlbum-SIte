@@ -3,6 +3,7 @@
    ========================================== */
 
 .admin-page {
+  padding-top: calc(var(--navbar-height) + 24px);
   padding-bottom: 100px;
   position: relative;
   overflow: hidden;

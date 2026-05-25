@@ -17,7 +17,7 @@ function App() {
   return (
     <Router>
       <Navbar />
-      <div className="page-container animate-fade-in">
+      <div className="page-container">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/album/:id" element={<Album />} />
