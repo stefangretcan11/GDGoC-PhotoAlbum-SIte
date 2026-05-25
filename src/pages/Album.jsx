@@ -14,6 +14,7 @@ export default function Album() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     async function fetchAlbumData() {
       try {
         const albumDoc = await getDoc(doc(db, 'albums', id));
@@ -73,15 +74,21 @@ export default function Album() {
 
   return (
     <div className="album-page page-container animate-reveal">
-      <div className="container">
-        {/* Back */}
-        <Link to="/" className="back-link">
-          <ArrowLeft size={15} />
-          Back to Archives
+      {/* Edge-to-edge Cover Header */}
+      <div className="album-cover-hero">
+        {album.coverPhotoUrl ? (
+          <img src={album.coverPhotoUrl} alt="Cover" className="album-cover-hero-img" />
+        ) : (
+          <div className="album-cover-hero-placeholder" />
+        )}
+        
+        {/* Back Button Overlay */}
+        <Link to="/" className="back-link-overlay">
+          <ArrowLeft size={18} />
         </Link>
 
-        {/* Header */}
-        <div className="album-header glass-panel">
+        {/* Title Overlay */}
+        <div className="album-cover-hero-content">
           <h1 className="album-title-large">{album.title}</h1>
           <div className="album-meta-large">
             <span className="meta-item">
@@ -96,6 +103,9 @@ export default function Album() {
             </span>
           </div>
         </div>
+      </div>
+
+      <div className="container">
 
         {/* Grid */}
         {photos.length > 0 ? (

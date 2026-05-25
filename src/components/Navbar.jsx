@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { LogIn, LogOut, ShieldAlert } from 'lucide-react';
 import gdgLogo from '../assets/gdg-logo.svg';
@@ -6,6 +6,11 @@ import './Navbar.css';
 
 export default function Navbar() {
   const { user, signInWithGoogle, logout } = useAuth();
+  const location = useLocation();
+
+  if (location.pathname.startsWith('/album')) {
+    return null;
+  }
 
   return (
     <nav className="navbar">
