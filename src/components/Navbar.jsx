@@ -1,33 +1,41 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { LogIn, LogOut, ShieldAlert } from 'lucide-react';
+import gdgLogo from '../assets/gdg-logo.svg';
 import './Navbar.css';
 
 export default function Navbar() {
   const { user, signInWithGoogle, logout } = useAuth();
 
   return (
-    <nav className="navbar glass-panel">
+    <nav className="navbar">
       <div className="container navbar-container">
+        {/* Brand */}
         <Link to="/" className="navbar-brand">
-          <span className="text-gradient fw-bold">GDGoC</span>
-          <span className="brand-subtitle">UTCN Archive</span>
+          <img src={gdgLogo} alt="GDGoC Logo" className="brand-logo-img" />
+          <div className="brand-divider" />
+          <div className="brand-text">
+            <span className="brand-title">GDGoC UTCN</span>
+            <span className="brand-subtitle">Photo Archive</span>
+          </div>
         </Link>
+
+        {/* Actions */}
         <div className="navbar-actions">
           {user ? (
             <>
               <Link to="/admin" className="btn-admin">
-                <ShieldAlert size={18} />
-                Admin Dashboard
+                <ShieldAlert size={16} />
+                <span>Admin Dashboard</span>
               </Link>
               <button onClick={logout} className="btn-logout" title="Sign Out">
-                <LogOut size={18} />
+                <LogOut size={16} />
               </button>
               <img src={user.photoURL} alt="Profile" className="user-avatar" />
             </>
           ) : (
-            <button onClick={signInWithGoogle} className="btn-primary">
-              <LogIn size={18} />
+            <button onClick={signInWithGoogle} className="btn-primary" id="btn-google-login">
+              <LogIn size={16} />
               Admin Login
             </button>
           )}

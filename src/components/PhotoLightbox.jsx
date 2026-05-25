@@ -7,9 +7,9 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onNavigate('next');
-      if (e.key === 'ArrowLeft') onNavigate('prev');
+      if (e.key === 'Escape')      onClose();
+      if (e.key === 'ArrowRight')  onNavigate('next');
+      if (e.key === 'ArrowLeft')   onNavigate('prev');
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -42,43 +42,45 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
 
   return (
     <div className="lightbox-overlay" onClick={onClose}>
-      <div className="lightbox-actions">
-        <button 
-          className="lightbox-action-btn" 
-          onClick={handleDownload}
-          disabled={isDownloading}
-          title="Download Photo"
-        >
-          {isDownloading ? <Loader2 size={24} className="animate-spin" /> : <Download size={24} />}
-        </button>
-        <button className="lightbox-close" onClick={onClose} title="Close">
-          <X size={32} />
-        </button>
-      </div>
-
-      <button 
-        className="lightbox-nav prev" 
-        onClick={(e) => { e.stopPropagation(); onNavigate('prev'); }}
-        disabled={currentIndex === 0}
-      >
-        <ChevronLeft size={48} />
+      {/* Close */}
+      <button className="lightbox-close" onClick={onClose} aria-label="Close lightbox">
+        <X size={20} />
       </button>
 
+      {/* Prev */}
+      <button
+        className="lightbox-nav prev"
+        onClick={(e) => { e.stopPropagation(); onNavigate('prev'); }}
+        disabled={currentIndex === 0}
+        aria-label="Previous photo"
+      >
+        <ChevronLeft size={28} />
+      </button>
+
+      {/* Image */}
       <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-        <img 
-          src={photos[currentIndex].url} 
-          alt="Event photo" 
+        <img
+          key={currentIndex}
+          src={photos[currentIndex].url}
+          alt={`Photo ${currentIndex + 1}`}
           className="lightbox-image"
         />
       </div>
 
-      <button 
-        className="lightbox-nav next" 
+      {/* Next */}
+      <button
+        className="lightbox-nav next"
         onClick={(e) => { e.stopPropagation(); onNavigate('next'); }}
         disabled={currentIndex === photos.length - 1}
+        aria-label="Next photo"
       >
-        <ChevronRight size={48} />
+        <ChevronRight size={28} />
       </button>
+
+      {/* Counter */}
+      <div className="lightbox-counter">
+        {currentIndex + 1} / {photos.length}
+      </div>
     </div>
   );
 }

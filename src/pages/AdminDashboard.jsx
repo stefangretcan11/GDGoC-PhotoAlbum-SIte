@@ -14,7 +14,6 @@ export default function AdminDashboard() {
   const [date, setDate] = useState('');
   const [creatingAlbum, setCreatingAlbum] = useState(false);
 
-  // Upload Photos State
   const [selectedAlbum, setSelectedAlbum] = useState('');
 
   useEffect(() => {
@@ -39,19 +38,16 @@ export default function AdminDashboard() {
     const timeout = new Promise((_, reject) =>
       setTimeout(() => reject(new Error("Request timed out. Please ensure Cloud Firestore is enabled in your Firebase Console.")), 10000)
     );
-
     try {
       await Promise.race([
         addDoc(collection(db, 'albums'), {
-          title,
-          date,
+          title, date,
           createdAt: serverTimestamp(),
           coverPhotoUrl: ''
         }),
         timeout
       ]);
-      setTitle('');
-      setDate('');
+      setTitle(''); setDate('');
       alert('Album created successfully!');
     } catch (error) {
       console.error("Error creating album", error);
