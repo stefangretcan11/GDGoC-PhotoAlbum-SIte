@@ -15,22 +15,7 @@
   animation: fadeIn 0.25s ease both;
 }
 
-/* 4-segment solid GDG color bar — consistent with rest of UI */
-.lightbox-overlay::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(
-    to right,
-    var(--gdg-blue)   0%  25%,
-    var(--gdg-red)    25% 50%,
-    var(--gdg-yellow) 50% 75%,
-    var(--gdg-green)  75% 100%
-  );
-}
+
 
 /* ── Close button ── */
 .lightbox-close {
@@ -55,6 +40,31 @@
   background: rgba(234, 67, 53, 0.25);
   border-color: rgba(234, 67, 53, 0.4);
   transform: scale(1.1) rotate(90deg);
+}
+
+/* ── Download button ── */
+.lightbox-download {
+  position: absolute;
+  top: 20px;
+  right: 76px;
+  color: rgba(255,255,255,0.7);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 2010;
+}
+
+.lightbox-download:hover {
+  color: white;
+  background: rgba(66, 133, 244, 0.25); /* Google Blue glow */
+  border-color: rgba(66, 133, 244, 0.4);
+  transform: scale(1.1) translateY(-2px);
 }
 
 /* ── Nav buttons ── */
