@@ -40,20 +40,14 @@ export default function Home() {
       <header className="hero-section">
         <div className="container hero-content">
 
-          {/* Eyebrow with 4 pulsing GDG dots */}
+          {/* Clean Apple-style eyebrow */}
           <div className="hero-eyebrow">
-            <div className="hero-eyebrow-dots">
-              <span className="d-blue" />
-              <span className="d-red" />
-              <span className="d-yellow" />
-              <span className="d-green" />
-            </div>
             Google Developer Groups on Campus · UTCN
           </div>
 
-          {/* Title with colored word fragments */}
+          {/* Title with elegant gradient */}
           <h1 className="hero-title">
-            Preserving our <span className="c-blue">memories</span>
+            Preserving our <span className="text-gradient-apple">memories.</span>
           </h1>
 
           <p className="hero-subtitle">

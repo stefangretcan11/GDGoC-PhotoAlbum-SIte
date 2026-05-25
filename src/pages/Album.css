@@ -3,6 +3,7 @@
    ========================================== */
 
 .album-page {
+  padding-top: calc(var(--navbar-height) + 24px);
   padding-bottom: 100px;
 }
 
