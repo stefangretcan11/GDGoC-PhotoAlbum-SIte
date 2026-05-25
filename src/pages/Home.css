@@ -172,32 +172,14 @@
   color: var(--text-muted);
 }
 
-/* ── Albums Grid (Horizontal Scroll) ── */
+/* ── Albums Grid ── */
 .albums-grid {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
   padding-bottom: 60px;
   position: relative;
   z-index: 1;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  
-  /* Edge-to-edge scroll trick */
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  padding-left: calc(50vw - 50%);
-  padding-right: calc(50vw - 50%);
-
-  /* Hide scrollbar */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.albums-grid::-webkit-scrollbar {
-  display: none;
 }
 
 /* ── Loading ── */

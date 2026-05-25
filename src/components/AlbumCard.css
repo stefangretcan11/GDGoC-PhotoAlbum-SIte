@@ -16,10 +16,6 @@
   min-height: 400px;
   animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   box-shadow: var(--shadow-sm);
-  
-  /* Horizontal scroll snapping */
-  flex: 0 0 340px;
-  scroll-snap-align: start;
 }
 
 .album-card:hover {

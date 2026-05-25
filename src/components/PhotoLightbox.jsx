@@ -5,6 +5,8 @@ import './PhotoLightbox.css';
 
 export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigate }) {
   useEffect(() => {
+    if (currentIndex === null) return;
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape')      onClose();
       if (e.key === 'ArrowRight')  onNavigate('next');
@@ -19,7 +21,7 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
     };
-  }, [onClose, onNavigate]);
+  }, [currentIndex, onClose, onNavigate]);
 
   if (currentIndex === null || !photos[currentIndex]) return null;
 
