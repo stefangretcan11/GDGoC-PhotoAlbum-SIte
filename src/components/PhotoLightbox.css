@@ -35,6 +35,7 @@
   z-index: 2010;
 }
 
+.lightbox-action-btn:hover:not(:disabled),
 .lightbox-close:hover {
   color: white;
   background: rgba(234, 67, 53, 0.25);

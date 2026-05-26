@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cloudinary/react": "^1.14.4",
+    "@cloudinary/url-gen": "^1.22.0",
+    "browser-image-compression": "^2.0.2",
     "firebase": "^12.13.0",
     "lucide-react": "^1.16.0",
     "react": "^19.2.6",
