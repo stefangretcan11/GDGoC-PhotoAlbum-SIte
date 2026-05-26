@@ -6,8 +6,8 @@ import AdminDashboard from './pages/AdminDashboard';
 import { useAuth } from './context/AuthContext';
 
 function ProtectedRoute({ children }) {
-  const { user } = useAuth();
-  if (!user) {
+  const { user, isAdmin } = useAuth();
+  if (!user || !isAdmin) {
     return <Navigate to="/" replace />;
   }
   return children;

@@ -326,3 +326,17 @@ button {
 .animate-spin {
   animation: spin 1s linear infinite;
 }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 60px;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .btn-primary, .btn-danger {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

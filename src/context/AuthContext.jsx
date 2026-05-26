@@ -4,12 +4,19 @@ import { auth, googleProvider } from '../firebase';
 
 const AuthContext = createContext();
 
+// Add authorized admin emails to this list
+const ALLOWED_ADMIN_EMAILS = [
+  'costache.mihai1710@gmail.com',
+  'stefangretcan18@gmail.com'
+];
+
 export function useAuth() {
   return useContext(AuthContext);
 }
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const signInWithGoogle = async () => {
@@ -29,8 +36,22 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        if (ALLOWED_ADMIN_EMAILS.includes(currentUser.email)) {
+          setUser(currentUser);
+          setIsAdmin(true);
+        } else {
+          // Unauthorized
+          alert(`Unauthorized email: ${currentUser.email}. You do not have admin access.`);
+          await signOut(auth);
+          setUser(null);
+          setIsAdmin(false);
+        }
+      } else {
+        setUser(null);
+        setIsAdmin(false);
+      }
       setLoading(false);
     });
 
@@ -39,6 +60,7 @@ export function AuthProvider({ children }) {
 
   const value = {
     user,
+    isAdmin,
     signInWithGoogle,
     logout
   };

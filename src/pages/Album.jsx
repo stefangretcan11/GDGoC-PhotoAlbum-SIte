@@ -3,10 +3,11 @@ import { useParams, Link } from 'react-router-dom';
 import { doc, getDoc, collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import PhotoLightbox from '../components/PhotoLightbox';
-import { Loader2, ArrowLeft, Calendar, Image as ImageIcon } from 'lucide-react';
+import { Loader2, ArrowLeft, Calendar, Image as ImageIcon, ZoomIn } from 'lucide-react';
 import { cld } from '../cloudinary';
 import { AdvancedImage } from '@cloudinary/react';
 import { auto } from '@cloudinary/url-gen/actions/resize';
+import { formatEventDate } from '../utils/formatDate';
 import './Album.css';
 
 export default function Album() {
@@ -29,9 +30,7 @@ export default function Album() {
         const fetchedPhotos = photosSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         setPhotos(fetchedPhotos);
 
-        if (albumDoc.exists() && !albumDoc.data().coverPhotoUrl && fetchedPhotos.length > 0) {
-          await updateDoc(doc(db, 'albums', id), { coverPhotoUrl: fetchedPhotos[0].url });
-        }
+
       } catch (error) {
         console.error("Error fetching album data", error);
       } finally {
@@ -96,9 +95,7 @@ export default function Album() {
           <div className="album-meta-large">
             <span className="meta-item">
               <Calendar size={14} />
-              {new Date(album.date).toLocaleDateString('en-GB', {
-                day: 'numeric', month: 'long', year: 'numeric'
-              })}
+              {formatEventDate(album.date, album.endDate)}
             </span>
             <span className="meta-item">
               <ImageIcon size={14} />

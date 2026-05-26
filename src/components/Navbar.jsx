@@ -2,11 +2,11 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { LogIn, LogOut, ShieldAlert, Sun, Moon } from 'lucide-react';
-import gdgLogo from '../assets/gdg-logo.svg';
+import gdgLogo from '../assets/google-developers-svgrepo-com.svg';
 import './Navbar.css';
 
 export default function Navbar() {
-  const { user, signInWithGoogle, logout } = useAuth();
+  const { user, isAdmin, signInWithGoogle, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
@@ -32,7 +32,7 @@ export default function Navbar() {
           <button onClick={toggleTheme} className="btn-theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          {user ? (
+          {isAdmin ? (
             <>
               <Link to="/admin" className="btn-admin">
                 <ShieldAlert size={16} />
@@ -41,7 +41,7 @@ export default function Navbar() {
               <button onClick={logout} className="btn-logout" title="Sign Out">
                 <LogOut size={16} />
               </button>
-              <img src={user.photoURL} alt="Profile" className="user-avatar" />
+              {user && <img src={user.photoURL} alt="Profile" className="user-avatar" />}
             </>
           ) : (
             <button onClick={signInWithGoogle} className="btn-primary" id="btn-google-login">

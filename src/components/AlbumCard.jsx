@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Image } from 'lucide-react';
+import { formatEventDate } from '../utils/formatDate';
 import './AlbumCard.css';
 
 export default function AlbumCard({ album, index = 0 }) {
@@ -24,9 +25,7 @@ export default function AlbumCard({ album, index = 0 }) {
       {/* Info overlaid on bottom left */}
       <div className="album-info">
         <span className="album-eyebrow">
-          {new Date(album.date).toLocaleDateString('en-GB', {
-            day: 'numeric', month: 'short', year: 'numeric'
-          })}
+          {formatEventDate(album.date, album.endDate)}
         </span>
         <h3 className="album-title">{album.title}</h3>
       </div>

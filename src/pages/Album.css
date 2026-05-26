@@ -213,3 +213,10 @@
 }
 
 .mt-4 { margin-top: 24px; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .album-title-large { font-size: clamp(2rem, 6vw, 2.5rem); }
+  .album-cover-hero-content { padding: 50px 16px 20px; }
+  .back-link-overlay { top: 16px; left: 16px; }
+}

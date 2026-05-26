@@ -105,3 +105,16 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .album-card { min-height: 300px; }
+  .album-info { padding: 32px 24px 24px; }
+  .album-title { font-size: 1.35rem; }
+}
+
+@media (max-width: 480px) {
+  .album-card { min-height: 250px; }
+  .album-info { padding: 24px 16px 16px; }
+  .album-title { font-size: 1.15rem; }
+}

@@ -1,5 +1,5 @@
 import { X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './PhotoLightbox.css';
 
@@ -10,9 +10,9 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
     if (currentIndex === null) return;
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape')      onClose();
-      if (e.key === 'ArrowRight')  onNavigate('next');
-      if (e.key === 'ArrowLeft')   onNavigate('prev');
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') onNavigate('next');
+      if (e.key === 'ArrowLeft') onNavigate('prev');
     };
     window.addEventListener('keydown', handleKeyDown);
 
@@ -25,29 +25,30 @@ export default function PhotoLightbox({ photos, currentIndex, onClose, onNavigat
     };
   }, [currentIndex, onClose, onNavigate]);
 
-  if (currentIndex === null || !photos[currentIndex]) return null;
-
   const handleDownload = async (e) => {
     e.stopPropagation();
-    const photo = photos[currentIndex];
-    if (!photo) return;
-    
+    setIsDownloading(true);
     try {
-      const response = await fetch(photo.url);
+      const response = await fetch(photos[currentIndex].url);
       const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
+      const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = `gdg-photo-${currentIndex + 1}.jpg`;
+      link.href = blobUrl;
+      link.download = `photo_${Date.now()}.jpg`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(objectUrl);
+      window.URL.revokeObjectURL(blobUrl);
     } catch (error) {
-      console.error("Download failed:", error);
-      window.open(photo.url, '_blank');
+      console.error("Download failed", error);
+      // Fallback
+      window.open(photos[currentIndex].url, '_blank');
+    } finally {
+      setIsDownloading(false);
     }
   };
+
+  if (currentIndex === null || !photos[currentIndex]) return null;
 
   return createPortal(
     <div className="lightbox-overlay" onClick={onClose}>
