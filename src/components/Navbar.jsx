@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogIn, LogOut, ShieldAlert } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { LogIn, LogOut, ShieldAlert, Sun, Moon } from 'lucide-react';
 import gdgLogo from '../assets/gdg-logo.svg';
 import './Navbar.css';
 
 export default function Navbar() {
   const { user, signInWithGoogle, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
   if (location.pathname.startsWith('/album')) {
@@ -27,6 +29,9 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="navbar-actions">
+          <button onClick={toggleTheme} className="btn-theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
           {user ? (
             <>
               <Link to="/admin" className="btn-admin">

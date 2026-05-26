@@ -22,8 +22,20 @@
   z-index: 0;
   border-radius: 50%;
   filter: blur(120px);
-  /* Soft, premium Apple-like glow */
-  background: radial-gradient(ellipse at top, rgba(66, 133, 244, 0.25) 0%, rgba(160, 60, 248, 0.1) 40%, transparent 70%);
+  /* Soft, friendly Google colors glow on light background */
+  background:
+    radial-gradient(circle at 30% 30%, rgba(66, 133, 244, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(234, 67, 53, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(251, 188, 4, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(52, 168, 83, 0.08) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .hero-aurora {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(66, 133, 244, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(234, 67, 53, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(251, 188, 4, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(52, 168, 83, 0.25) 0%, transparent 50%);
 }
 
 /* ── Hero ── */
@@ -34,16 +46,61 @@
   z-index: 1;
 }
 
-/* Clean eyebrow */
-.hero-eyebrow {
-  display: inline-block;
-  color: #86868b;
+/* GDGoC Badge */
+.gdg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gdg-badge-text {
   font-family: var(--font-base);
   font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.gdg-badge-location {
+  font-family: var(--font-base);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* 4 Colored Dots */
+.google-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
   margin-bottom: 24px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: var(--shadow-sm);
+}
+
+.dot-blue { background: var(--gdg-blue); }
+.dot-red { background: var(--gdg-red); }
+.dot-yellow { background: var(--gdg-yellow); }
+.dot-green { background: var(--gdg-green); }
+
+/* GDGoC Brackets */
+.gdg-bracket {
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin: 0 12px;
+  opacity: 0.5;
 }
 
 /* ── Title — large, Apple-style ── */
@@ -57,9 +114,9 @@
   color: var(--text-primary);
 }
 
-/* Elegant gradient word */
+/* Elegant Google colors gradient word */
 .text-gradient-apple {
-  background: linear-gradient(135deg, #4285F4 0%, #a03cf8 50%, #ea4335 100%);
+  background: linear-gradient(135deg, var(--gdg-blue) 0%, var(--gdg-red) 33%, var(--gdg-yellow) 66%, var(--gdg-green) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -115,32 +172,14 @@
   color: var(--text-muted);
 }
 
-/* ── Albums Grid (Horizontal Scroll) ── */
+/* ── Albums Grid ── */
 .albums-grid {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
   padding-bottom: 60px;
   position: relative;
   z-index: 1;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  
-  /* Edge-to-edge scroll trick */
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  padding-left: calc(50vw - 50%);
-  padding-right: calc(50vw - 50%);
-
-  /* Hide scrollbar */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.albums-grid::-webkit-scrollbar {
-  display: none;
 }
 
 /* ── Loading ── */
