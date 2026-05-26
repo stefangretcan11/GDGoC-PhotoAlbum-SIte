@@ -4,14 +4,14 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBVtC4QDpi3S1GibnAV1VpzAMJ8Rg1Gqe0",
-  authDomain: "gdg-photo-archive.firebaseapp.com",
-  databaseURL: "https://gdg-photo-archive-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "gdg-photo-archive",
-  storageBucket: "gdg-photo-archive.firebasestorage.app",
-  messagingSenderId: "788709758331",
-  appId: "1:788709758331:web:a39b134e17fabcc94219de",
-  measurementId: "G-GBY8VMMEE0"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase

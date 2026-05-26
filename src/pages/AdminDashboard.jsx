@@ -106,8 +106,8 @@ export default function AdminDashboard() {
 
     const widget = window.cloudinary.createUploadWidget(
       {
-        cloudName: 'davsne8jk',
-        uploadPreset: 'gdgoc_preset',
+        cloudName: import.meta.env.VITE_CLOUDINARY_CLOUD_NAME,
+        uploadPreset: import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET,
         folder: `gdogoc-photos/${selectedAlbum}/cover`,
         multiple: false,
         clientAllowedFormats: ['image'],
@@ -139,8 +139,8 @@ export default function AdminDashboard() {
 
     const widget = window.cloudinary.createUploadWidget(
       {
-        cloudName: 'davsne8jk',
-        uploadPreset: 'gdgoc_preset',
+        cloudName: import.meta.env.VITE_CLOUDINARY_CLOUD_NAME,
+        uploadPreset: import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET,
         folder: `gdogoc-photos/${selectedAlbum}`,
         multiple: true,
         clientAllowedFormats: ['image'], // Doar imagini
